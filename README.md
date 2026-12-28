@@ -24,7 +24,19 @@ Dataset: [Weather Image Recognition (Kaggle)](https://www.kaggle.com/datasets/je
 ![CNN](models/cm_CNN.png)
 ![MobileNetV2](models/cm_MobileNetV2.png)
 
-Analisis: (isi setelah training: model terbaik, kelas yang sering tertukar, dan alasannya)
+Analisis: 
+MobileNetV2 adalah model terbaik, dengan akurasi sekitar 18 poin dan F1 macro
+sekitar 20 poin di atas CNN. Hal ini karena MobileNetV2 memakai bobot ImageNet
+sehingga sudah mengenali pola visual dasar, sedangkan CNN belajar dari nol.
+
+Kelas tersulit bagi CNN adalah glaze: hanya 24 dari 96 gambar yang benar.
+Sisanya banyak ditebak sebagai frost (20), hail (20), dan rime (19).
+MobileNetV2 jauh lebih baik pada kelas ini, yaitu 80 dari 96 benar.
+
+Kesalahan terbanyak MobileNetV2 adalah rime ditebak glaze (12 gambar) dan
+sandstorm ditebak fogsmog (11 gambar). Kemungkinan penyebabnya kemiripan visual:
+rime dan glaze sama-sama lapisan es, sedangkan badai pasir dan kabut/asap
+sama-sama membuat pandangan buram.
 
 ## Live demo
 (https://uap-klasifikasi-cuaca.streamlit.app/)
