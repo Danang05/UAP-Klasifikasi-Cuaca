@@ -1,0 +1,6 @@
+flask
+gunicorn
+numpy
+pillow
+ai-edge-litert; sys_platform == "linux"
+tensorflow; sys_platform != "linux"

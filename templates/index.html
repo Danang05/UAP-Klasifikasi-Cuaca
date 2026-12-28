@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baca Langit: klasifikasi cuaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Bricolage Grotesque',sans-serif;background:#eef3f6;color:#14283a;line-height:1.5}
+header{background:linear-gradient(#27405c,#8fb3cc);color:#fff;padding:48px 20px 72px}
+header div,main{max-width:860px;margin:auto}
+h1{font-size:clamp(2rem,7vw,3.6rem);margin:0;line-height:1.05}
+main{padding:0 20px 40px}
+form{background:#fff;padding:20px;border-radius:14px;margin-top:-40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{background:#14283a;color:#fff;border:0;padding:12px 22px;border-radius:8px;font:inherit;cursor:pointer}
+img{max-width:100%;border-radius:10px}
+#pratinjau{max-height:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+meter{width:100%;height:14px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #bccbd6;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<header><div><h1>Foto langitmu, cuaca apa?</h1><p>Dua model menilai foto yang sama: CNN dan MobileNetV2.</p></div></header>
+<main>
+<form method="post" enctype="multipart/form-data" onsubmit="this.querySelector('button').textContent='Membaca foto…'">
+  <input type="file" name="foto" accept="image/*" required onchange="p=document.getElementById('pratinjau');p.src=URL.createObjectURL(this.files[0]);p.hidden=false">
+  <button>Baca foto</button>
+  <img id="pratinjau" alt="Pratinjau foto" hidden>
+</form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<div class="grid">
+{% for h in hasil %}
+<section>
+  <h2>{{ h.model }}: {{ h.top[0][0] }}</h2>
+  <img src="{{ h.cam }}" alt="Grad-CAM {{ h.model }}">
+  <p>Area merah adalah bagian yang paling memengaruhi tebakan.</p>
+  {% for nama, p in h.top %}<div>{{ nama }} {{ '%.1f'|format(p) }}%<meter min="0" max="100" value="{{ p }}"></meter></div>{% endfor %}
+</section>
+{% endfor %}
+</div>
+<h2>Nilai model pada data uji</h2>
+<table><tr><th>Model</th><th>Accuracy</th><th>F1 macro</th><th>Parameter</th></tr>
+{% for n, m in metrics.items() %}<tr><td>{{ n }}</td><td>{{ '%.2f'|format(m.accuracy*100) }}%</td><td>{{ '%.2f'|format(m.f1_macro*100) }}%</td><td>{{ '{:,}'.format(m.parameter) }}</td></tr>{% endfor %}
+</table>
+<p>Model hanya mengenal 11 fenomena dari dataset. Foto di luar itu tetap akan dipaksa masuk salah satunya.</p>
+</main>
+</body>
+</html>

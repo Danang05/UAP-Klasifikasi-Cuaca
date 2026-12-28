@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+artifacts/*.keras
+
+.venv/
+__pycache__/
+artifacts/*.keras
