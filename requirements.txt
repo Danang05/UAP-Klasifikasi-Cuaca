@@ -1,6 +1,5 @@
-flask
-gunicorn
+streamlit>=1.40
+onnxruntime
 numpy
+pandas
 pillow
-ai-edge-litert; sys_platform == "linux"
-tensorflow; sys_platform != "linux"

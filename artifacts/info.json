@@ -1,1 +1,0 @@
-{"classes": ["dew", "fogsmog", "frost", "glaze", "hail", "lightning", "rain", "rainbow", "rime", "sandstorm", "snow"], "metrics": {"CNN": {"accuracy": 0.7884231536926147, "f1_macro": 0.7874949674708347, "parameter": 392683}, "MobileNetV2": {"accuracy": 0.8502994011976048, "f1_macro": 0.854546001093535, "parameter": 2272075}}}

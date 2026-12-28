@@ -1,31 +1,30 @@
-# Klasifikasi Fenomena Cuaca: CNN vs MobileNetV2
+# Implementasi CNN dan MobileNetV2 untuk Klasifikasi Fenomena Cuaca Berdasarkan Citra Digital
 
-**Live demo:** (menyusul)
+## Deskripsi
+Pengenalan fenomena cuaca dari foto dapat membantu pemantauan kondisi lapangan. Proyek ini membandingkan CNN yang dilatih dari nol dengan MobileNetV2 (transfer learning) dan menyajikannya sebagai aplikasi web.
 
-## Deskripsi Proyek
-Aplikasi web untuk mengenali 11 fenomena cuaca dari citra digital, sekaligus membandingkan CNN yang dilatih dari nol dengan MobileNetV2 (transfer learning).
-
-Dataset: https://www.kaggle.com/datasets/jehanbhathena/weather-dataset
+Dataset: [Weather Image Recognition (Kaggle)](https://www.kaggle.com/datasets/jehanbhathena/weather-dataset), 11 kelas, sekitar 6.800 gambar. Pembagian 70/15/15 (stratified).
 
 ## Instalasi
-    pip install -r requirements.txt
-    python app.py
+1. Unggah `train_colab.ipynb` ke Google Colab, pilih T4 GPU, Run all.
+2. Ekstrak `models.zip` ke folder `models/`.
+3. `pdm install` lalu `pdm run streamlit run app.py`
 
 ## Model
-- CNN: 4 blok Conv-BatchNorm-ReLU-MaxPool, lalu Global Average Pooling.
-- MobileNetV2: bobot ImageNet, lalu fine-tuning 30 lapisan akhir.
-- Data dibagi 70/15/15, augmentasi hanya pada data latih.
+- CNN: 4 blok konvolusi (32-256 filter), global average pooling, dropout.
+- MobileNetV2: bobot ImageNet, latih lapisan akhir lalu fine-tuning.
 
-## Hasil dan Analisis
-| Model | Accuracy | F1 macro | Parameter |
-|---|---|---|---|
-| CNN | 78.84% | 78.75% | 392,683 |
-| MobileNetV2 | 85.03% | 85.45% | 2,272,075 |
+## Hasil dan analisis
+| Model | Akurasi | F1 macro |
+|---|---|---|
+| CNN | isi | isi |
+| MobileNetV2 | isi | isi |
+| Ensemble | isi | isi |
 
-MobileNetV2 unggul 6.71 poin F1 macro dibanding CNN.
+![CNN](models/cm_CNN.png)
+![MobileNetV2](models/cm_MobileNetV2.png)
 
-![distribusi](artifacts/distribusi.png)
-![cm_CNN](artifacts/cm_CNN.png)
-![cm_MobileNetV2](artifacts/cm_MobileNetV2.png)
-![kurva_CNN](artifacts/kurva_CNN.png)
-![kurva_MobileNetV2](artifacts/kurva_MobileNetV2.png)
+Analisis: (isi setelah training: model terbaik, kelas yang sering tertukar, dan alasannya)
+
+## Live demo
+(isi tautan Streamlit)
