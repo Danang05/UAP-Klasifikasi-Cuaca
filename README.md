@@ -27,4 +27,4 @@ Dataset: [Weather Image Recognition (Kaggle)](https://www.kaggle.com/datasets/je
 Analisis: (isi setelah training: model terbaik, kelas yang sering tertukar, dan alasannya)
 
 ## Live demo
-(isi tautan Streamlit)
+(https://uap-klasifikasi-cuaca.streamlit.app/)
