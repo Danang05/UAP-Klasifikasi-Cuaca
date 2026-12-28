@@ -17,9 +17,9 @@ Dataset: [Weather Image Recognition (Kaggle)](https://www.kaggle.com/datasets/je
 ## Hasil dan analisis
 | Model | Akurasi | F1 macro |
 |---|---|---|
-| CNN | isi | isi |
-| MobileNetV2 | isi | isi |
-| Ensemble | isi | isi |
+| CNN |  0.7272 | 0.7083 |
+| MobileNetV2 | 0.9068 | 0.9130 |
+| Ensemble | 0.9049 | 0.9099 |
 
 ![CNN](models/cm_CNN.png)
 ![MobileNetV2](models/cm_MobileNetV2.png)
